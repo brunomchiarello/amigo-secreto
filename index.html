@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto da Família Schnoor Chiarello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe2; --ink:#1d2a24; --muted:#5b685f; --green:#1f4d3a; --green2:#2b6a50;
+  --red:#b3322a; --gold:#d6a23e; --card:#fffdf8; --line:#e2d8c4; --wa:#1f9e55;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:18px;line-height:1.5;
+  background-image:radial-gradient(circle at 12% 8%,rgba(214,162,62,.14) 0 120px,transparent 121px),
+  radial-gradient(circle at 92% 30%,rgba(179,50,42,.08) 0 160px,transparent 161px);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 60px}
+.wrap.wide{max-width:820px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--green);line-height:1.15;margin:0 0 8px}
+h1{font-size:34px;font-weight:800}
+h2{font-size:22px;font-weight:600}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 2px 0 rgba(31,77,58,.05)}
+.ribbon{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.gift{width:64px;height:64px;display:block;margin:0 0 14px}
+label{display:block;font-weight:700;margin:0 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+input:focus,textarea:focus{border-color:var(--green2)}
+textarea{min-height:190px;resize:vertical;font-size:16px;line-height:1.6}
+.phone{font-size:28px;font-weight:800;letter-spacing:.04em;text-align:center;padding:16px}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;border:0;border-radius:14px;
+  padding:14px 22px;min-height:56px;cursor:pointer;text-decoration:none;background:var(--green);color:#fff;transition:transform .08s,background .15s}
+.btn:hover{background:var(--green2)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.block{width:100%;font-size:20px}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid var(--line)}
+.btn.ghost:hover{background:#f1eadb}
+.btn.red{background:var(--red)}
+.btn.wa{background:var(--wa)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px;border-radius:11px}
+.err{color:var(--red);font-weight:700;margin-top:10px;min-height:1.5em}
+.ok{color:var(--green2);font-weight:700}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bad{color:var(--red);font-weight:700}
+.pill{display:inline-block;background:#efe6d2;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.item .who{flex:1 1 180px;min-width:0}
+.item .who b{display:block;font-size:18px}
+.item .who span{font-size:14px;color:var(--muted)}
+.item.sent{background:#f1f7f2;border-color:#cfe3d5}
+.reveal{text-align:center;padding:34px 22px;background:linear-gradient(160deg,var(--green),#173b2c);color:#fff;border:0;position:relative;overflow:hidden}
+.reveal h2{color:#f5e6c4}
+.reveal .name{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(40px,11vw,64px);line-height:1.05;margin:14px 0 18px;color:#fff;
+  animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.reveal .meta{color:#d8e6dc;font-size:17px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.conf{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:fall 2.8s linear forwards;opacity:.9}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.tip{background:#fbf4e4;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:16px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:6px}
+.foot{text-align:center;margin-top:26px;font-size:14px}
+.foot a{color:var(--muted)}
+.polaroid{background:#fff;padding:10px 10px 12px;border-radius:6px;box-shadow:0 10px 24px rgba(31,40,30,.18),0 2px 4px rgba(0,0,0,.08);
+  transform:rotate(-2.5deg);width:min(260px,70%);margin:6px auto 22px;position:relative}
+.polaroid img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+.polaroid figcaption{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--green);text-align:center;font-size:16px;margin-top:8px}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(214,162,62,.55);transform:rotate(3deg);border-radius:2px}
+.polaroid.mini{width:120px;margin:0;transform:rotate(3deg);padding:6px 6px 8px;flex:none}
+.polaroid.mini::before{width:44px;margin-left:-22px;height:16px;top:-8px}
+.sub{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--muted);font-weight:600;margin:-2px 0 6px;line-height:1.3}
+.sub em{font-style:italic;font-weight:600;font-size:16px;display:block;margin-top:2px}
+.hero{text-align:center}
+.hero .ribbon{justify-content:center}
+.adminhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.adminhead>div{flex:1 1 300px}
+.progress{height:10px;background:#ece3cf;border-radius:99px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gift" viewBox="0 0 64 64">
+    <rect x="8" y="26" width="48" height="32" rx="4" fill="#b3322a"/>
+    <rect x="4" y="18" width="56" height="12" rx="3" fill="#cf4a3f"/>
+    <rect x="28" y="18" width="8" height="40" fill="#d6a23e"/>
+    <path d="M32 18c-6-10-18-12-18-4 0 5 9 6 18 4zM32 18c6-10 18-12 18-4 0 5-9 6-18 4z" fill="none" stroke="#d6a23e" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ============ TELA INICIAL (sem link) ============ -->
+<main id="v-home" class="wrap hidden">
+  <div class="hero">
+  <figure class="polaroid"><img src="familia.jpg" alt="Foto da família"><figcaption>Família Schnoor Chiarello 💛</figcaption></figure>
+  <div class="ribbon">🎁 Amigo Secreto</div>
+  <h1>Amigo Secreto da Família Schnoor Chiarello</h1>
+  <p class="sub">e agregados: Alves, Silva e Gomes<em>(por ordem de chegada)</em></p>
+  </div>
+  <div class="card">
+    <p>Para descobrir quem você tirou, abra o <b>link exclusivo</b> que chegou para você no WhatsApp.</p>
+    <p class="muted small">Cada pessoa recebe o seu próprio link.</p>
+  </div>
+  <p class="foot"><a href="#admin">Sou o organizador</a></p>
+</main>
+
+<!-- ============ TELA DO PARTICIPANTE ============ -->
+<main id="v-guest" class="wrap hidden">
+  <div class="hero">
+  <figure class="polaroid"><img src="familia.jpg" alt="Foto da família"><figcaption>Família Schnoor Chiarello 💛</figcaption></figure>
+  <div class="ribbon">🎁 Amigo Secreto</div>
+  <h1 id="g-title">Amigo Secreto da Família Schnoor Chiarello</h1>
+  <p class="sub">e agregados: Alves, Silva e Gomes<em>(por ordem de chegada)</em></p>
+  </div>
+
+  <form id="g-form" class="card" autocomplete="off">
+    <label for="g-phone">Digite o número do <u>seu</u> celular</label>
+    <p class="muted small" style="margin-bottom:10px">Com DDD. Exemplo: (48) 99123-4567</p>
+    <input id="g-phone" class="phone" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="20">
+    <div id="g-err" class="err" role="alert"></div>
+    <button id="g-btn" class="btn block" type="submit">Ver meu amigo secreto</button>
+  </form>
+
+  <section id="g-hello" class="card hidden" style="text-align:center">
+    <h2 id="g-hi"></h2>
+    <p>Confira se não tem ninguém espiando 👀</p>
+    <button id="g-show" class="btn block red" type="button">🎁 Revelar quem eu tirei</button>
+  </section>
+
+  <section id="g-reveal" class="card reveal hidden" aria-live="polite">
+    <h2>Você tirou</h2>
+    <div id="g-name" class="name"></div>
+    <div id="g-meta" class="meta"></div>
+    <p style="margin-top:20px;font-weight:700;color:#f5e6c4">🤫 Não conte para ninguém!</p>
+    <button id="g-hide" class="btn ghost" type="button" style="color:#fff;border-color:rgba(255,255,255,.35);margin-top:6px">Esconder</button>
+  </section>
+</main>
+
+<!-- ============ SENHA DO ORGANIZADOR ============ -->
+<main id="v-lock" class="wrap hidden">
+  <div class="hero">
+  <svg class="gift" style="margin:0 auto 14px"><use href="#gift"/></svg>
+  <div class="ribbon">🔒 Área do organizador</div>
+  <h1>Acesso restrito</h1>
+  </div>
+  <form id="l-form" class="card" autocomplete="off">
+    <label for="l-pass">Senha</label>
+    <input id="l-pass" type="password" autocomplete="current-password">
+    <div id="l-err" class="err" role="alert"></div>
+    <button class="btn block" type="submit">Entrar</button>
+  </form>
+  <p class="foot"><a href="#">Voltar</a></p>
+</main>
+
+<!-- ============ TELA DO ORGANIZADOR ============ -->
+<main id="v-admin" class="wrap wide hidden">
+  <div class="adminhead">
+  <figure class="polaroid mini"><img src="familia.jpg" alt="Foto da família"></figure>
+  <div>
+  <div class="ribbon">Área do organizador</div>
+  <h1>Amigo Secreto da Família Schnoor Chiarello</h1>
+  <p class="sub">e agregados: Alves, Silva e Gomes<em>(por ordem de chegada)</em></p>
+  </div>
+  </div>
+  <p class="muted" style="margin-top:14px">O sorteio acontece aqui no seu aparelho e cada resultado fica trancado com o celular da pessoa. Nem você consegue ver quem tirou quem.</p>
+
+  <section class="card">
+    <h2>1. O evento</h2>
+    <div class="row">
+      <div class="field"><label for="a-ev">Nome</label><input id="a-ev" placeholder="Amigo Secreto da Família Schnoor Chiarello e agregados"></div>
+      <div class="field"><label for="a-dt">Data da troca</label><input id="a-dt" placeholder="24/12 às 20h"></div>
+      <div class="field"><label for="a-vl">Valor sugerido</label><input id="a-vl" placeholder="R$ 100"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Participantes</h2>
+    <p class="small muted">Um por linha: <b>Nome; celular; grupo</b>. O grupo é opcional: pessoas do mesmo grupo (um casal, por exemplo) não se tiram. Pode colar de uma planilha.</p>
+    <textarea id="a-list" spellcheck="false" placeholder="Vó Maria; (48) 99111-2222
+Vô José; 48 99111-3333
+Ana; 48991114444; casal1
+Pedro; 48991115555; casal1
+Lucas (neto); 48991114444"></textarea>
+    <p class="small muted" style="margin-top:8px">Criança sem celular? Use o número do pai ou da mãe. Cada link é individual, então não tem problema repetir o número.</p>
+    <div id="a-check" style="margin-top:14px"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Sortear</h2>
+    <p class="small muted">Gera um link exclusivo para cada pessoa. Ninguém tira a si mesmo nem alguém do mesmo grupo.</p>
+    <button id="a-draw" class="btn block" type="button" disabled>🎲 Sortear e gerar os links</button>
+    <div id="a-prog" class="progress hidden"><i></i></div>
+    <div id="a-derr" class="err"></div>
+  </section>
+
+  <section id="a-send" class="card hidden">
+    <h2>4. Enviar pelo WhatsApp</h2>
+    <p id="a-drawn" class="small muted"></p>
+    <div class="field">
+      <label for="a-base">Endereço desta página</label>
+      <input id="a-base" spellcheck="false">
+      <p class="small muted" style="margin-top:6px">É o endereço do site onde a página está hospedada. Os links enviados usam esse endereço.</p>
+    </div>
+    <div class="tip" style="margin-bottom:14px">Antes de mandar para todos, envie o seu próprio link para você e teste.</div>
+    <div id="a-items" class="list"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button id="a-reset" class="btn ghost sm" type="button">Apagar sorteio e começar de novo</button>
+    </div>
+    <p class="small muted" style="margin-top:12px">Atenção: se você sortear de novo, os links antigos continuam abrindo o sorteio antigo. Nesse caso, avise todo mundo para usar só o link novo.</p>
+  </section>
+
+  <p class="foot"><a href="#">Ver tela do participante</a> · <a href="#" id="a-logout">Sair</a></p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var BASE_URL = (function(){
+  try{ if(/^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname)) return location.href.split("#")[0]; }catch(e){}
+  return "";
+})();
+var ADMIN_HASH = "6b0639309cbf3bdb5975f0944e36ff1ca38fab5dca83b9103746382c867c8633";
+var ITER = 120000;
+var STORE = "amigoSecreto.v1";
+var te = new TextEncoder(), td = new TextDecoder();
+function $(s){ return document.querySelector(s); }
+
+/* ---------- utilidades ---------- */
+var B32 = "abcdefghijklmnopqrstuvwxyz234567";
+function b32enc(bytes){
+  var bits=0,val=0,out="";
+  for (var k=0;k<bytes.length;k++){
+    val=(val<<8)|bytes[k]; bits+=8;
+    while(bits>=5){ out+=B32[(val>>>(bits-5))&31]; bits-=5; }
+    val&=(1<<bits)-1;
+  }
+  if(bits>0) out+=B32[(val<<(5-bits))&31];
+  return out;
+}
+function b32dec(s){
+  var bits=0,val=0,out=[];
+  for (var k=0;k<s.length;k++){
+    var i=B32.indexOf(s[k]); if(i<0) throw new Error("bad");
+    val=(val<<5)|i; bits+=5;
+    if(bits>=8){ out.push((val>>>(bits-8))&255); bits-=8; }
+    val&=(1<<bits)-1;
+  }
+  return new Uint8Array(out);
+}
+function digits(s){ return String(s||"").replace(/\D/g,""); }
+function key8(phone){ return digits(phone).slice(-8); }
+function waNumber(phone){
+  var d=digits(phone).replace(/^0+/,"");
+  if(d.length===10||d.length===11) d="55"+d;
+  return d;
+}
+function fmtPhone(phone){
+  var d=digits(phone);
+  if(d.length===13&&d.indexOf("55")===0) d=d.slice(2);
+  if(d.length===11) return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length===10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return phone;
+}
+function rand(n){ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
+function randBytes(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return a; }
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE)||"{}")||{}; }catch(e){ return {}; } }
+function save(st){ try{ localStorage.setItem(STORE, JSON.stringify(st)); }catch(e){} }
+
+/* ---------- criptografia ---------- */
+async function deriveKey(phone, salt){
+  var base = await crypto.subtle.importKey("raw", te.encode("amigo-secreto:"+key8(phone)), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:salt, iterations:ITER, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function lock(obj, phone){
+  var salt=randBytes(8), iv=randBytes(12);
+  var key=await deriveKey(phone, salt);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, te.encode(JSON.stringify(obj))));
+  var all=new Uint8Array(20+ct.length); all.set(salt,0); all.set(iv,8); all.set(ct,20);
+  return "as"+b32enc(all);
+}
+async function unlock(code, phone){
+  var all=b32dec(code.slice(2));
+  var key=await deriveKey(phone, all.slice(0,8));
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM", iv:all.slice(8,20)}, key, all.slice(20));
+  return JSON.parse(td.decode(pt));
+}
+
+/* ---------- roteamento ---------- */
+function route(){
+  var h=(location.hash||"").slice(1);
+  ["#v-home","#v-guest","#v-admin","#v-lock"].forEach(function(id){ $(id).classList.add("hidden"); });
+  if(h==="admin"){
+    if(isAuthed()){ $("#v-admin").classList.remove("hidden"); initAdmin(); }
+    else { $("#v-lock").classList.remove("hidden"); $("#l-pass").value=""; $("#l-err").textContent=""; setTimeout(function(){ $("#l-pass").focus(); },50); }
+  }
+  else if(/^as[a-z2-7]{40,}$/.test(h)){ $("#v-guest").classList.remove("hidden"); initGuest(h); }
+  else { $("#v-home").classList.remove("hidden"); }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- senha ---------- */
+var authed=false;
+function isAuthed(){
+  if(authed) return true;
+  try{ if(sessionStorage.getItem("amigoSecreto.auth")===ADMIN_HASH) authed=true; }catch(e){}
+  return authed;
+}
+async function sha(txt){
+  var b=new Uint8Array(await crypto.subtle.digest("SHA-256", te.encode(txt)));
+  return Array.prototype.map.call(b,function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+}
+$("#l-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var h=await sha("amigo-secreto-admin:"+$("#l-pass").value.trim());
+  if(h===ADMIN_HASH){
+    authed=true;
+    try{ sessionStorage.setItem("amigoSecreto.auth", h); }catch(err){}
+    route();
+  } else {
+    $("#l-err").textContent="Senha incorreta.";
+  }
+});
+$("#a-logout").addEventListener("click", function(){
+  authed=false; try{ sessionStorage.removeItem("amigoSecreto.auth"); }catch(e){}
+});
+
+/* ---------- participante ---------- */
+var guestCode=null, guestData=null;
+function initGuest(code){
+  guestCode=code; guestData=null;
+  $("#g-form").classList.remove("hidden");
+  $("#g-hello").classList.add("hidden");
+  $("#g-reveal").classList.add("hidden");
+  $("#g-err").textContent="";
+  $("#g-phone").value="";
+    if(!window.crypto||!crypto.subtle){
+    $("#g-err").textContent="Este navegador é antigo demais. Tente abrir o link no Chrome ou no Safari.";
+    $("#g-btn").disabled=true;
+  }
+}
+$("#g-phone").addEventListener("input", function(e){
+  var d=digits(e.target.value);
+  if(d.length<=11){
+    var f=d;
+    if(d.length>2) f="("+d.slice(0,2)+") "+d.slice(2);
+    if(d.length>7) f="("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+    else if(d.length>6 && d.length===10) f="("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+    e.target.value=f;
+  }
+  $("#g-err").textContent="";
+});
+$("#g-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var ph=$("#g-phone").value;
+  if(digits(ph).length<8){ $("#g-err").textContent="Digite o número completo, com DDD."; return; }
+  var btn=$("#g-btn"); btn.disabled=true; btn.textContent="Conferindo…";
+  try{
+    guestData=await unlock(guestCode, ph);
+    $("#g-form").classList.add("hidden");
+    $("#g-hi").textContent="Olá, "+guestData.d+"! 👋";
+    $("#g-hello").classList.remove("hidden");
+  }catch(err){
+    $("#g-err").textContent="Esse número não confere com este link. Confira se é o número do SEU celular, com DDD.";
+  }
+  btn.disabled=false; btn.textContent="Ver meu amigo secreto";
+});
+$("#g-show").addEventListener("click", function(){
+  if(!guestData) return;
+  $("#g-hello").classList.add("hidden");
+  var box=$("#g-reveal");
+  $("#g-name").textContent=guestData.r;
+  var meta=[];
+  if(guestData.t) meta.push("📅 "+guestData.t);
+  if(guestData.v) meta.push("💰 Valor sugerido: "+guestData.v);
+  $("#g-meta").textContent=meta.join("   ·   ");
+  box.querySelectorAll(".conf").forEach(function(c){ c.remove(); });
+  var colors=["#d6a23e","#e8604f","#f5e6c4","#7fc79a","#ffffff"];
+  for(var i=0;i<36;i++){
+    var c=document.createElement("i"); c.className="conf";
+    c.style.left=(Math.random()*100)+"%";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDelay=(Math.random()*0.8)+"s";
+    c.style.animationDuration=(2.2+Math.random()*1.6)+"s";
+    box.appendChild(c);
+  }
+  box.classList.remove("hidden");
+  $("#g-name").style.animation="none"; void $("#g-name").offsetWidth; $("#g-name").style.animation="";
+});
+$("#g-hide").addEventListener("click", function(){
+  $("#g-reveal").classList.add("hidden");
+  $("#g-hello").classList.remove("hidden");
+});
+
+/* ---------- organizador ---------- */
+var adminReady=false, state=null, parsed=[];
+function initAdmin(){
+  state=load();
+  if(!adminReady){
+    adminReady=true;
+    ["#a-ev","#a-dt","#a-vl"].forEach(function(id,i){
+      var k=["ev","dt","vl"][i];
+      $(id).addEventListener("input", function(e){ state[k]=e.target.value; save(state); });
+    });
+    $("#a-list").addEventListener("input", function(e){ state.lista=e.target.value; save(state); check(); });
+    $("#a-base").addEventListener("input", function(e){ state.base=e.target.value.trim(); save(state); renderItems(); });
+    $("#a-draw").addEventListener("click", doDraw);
+    $("#a-reset").addEventListener("click", resetDraw);
+  }
+  $("#a-ev").value=state.ev||"";
+  $("#a-dt").value=state.dt||"";
+  $("#a-vl").value=state.vl||"";
+  $("#a-list").value=state.lista||"";
+  $("#a-base").value=state.base||BASE_URL;
+  check();
+  renderItems();
+}
+function parseList(txt){
+  return String(txt||"").split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){
+    var p=l.split(/[;\t,]/).map(function(x){ return x.trim(); });
+    return { nome:p[0]||"", tel:p[1]||"", grupo:(p[2]||"").toLowerCase() };
+  });
+}
+function check(){
+  parsed=parseList($("#a-list").value);
+  var box=$("#a-check"); box.textContent="";
+  var problems=0, seen={};
+  if(!parsed.length){ $("#a-draw").disabled=true; return; }
+  var t=document.createElement("table");
+  t.innerHTML="<thead><tr><th>#</th><th>Nome</th><th>Celular</th><th>Grupo</th></tr></thead>";
+  var tb=document.createElement("tbody");
+  parsed.forEach(function(p,i){
+    var tr=document.createElement("tr");
+    var msgs=[];
+    if(!p.nome) msgs.push("sem nome");
+    if(digits(p.tel).length<10) msgs.push("celular incompleto");
+    var nk=p.nome.toLowerCase();
+    if(nk && seen[nk]) msgs.push("nome repetido");
+    seen[nk]=1;
+    if(msgs.length) problems++;
+    [String(i+1), p.nome||"—", p.tel?fmtPhone(p.tel):"—", p.grupo||""].forEach(function(v,j){
+      var td=document.createElement("td"); td.textContent=v;
+      if(j===3 && v){ td.textContent=""; var s=document.createElement("span"); s.className="pill"; s.textContent=v; td.appendChild(s); }
+      tr.appendChild(td);
+    });
+    if(msgs.length){ var td2=tr.children[1]; var b=document.createElement("div"); b.className="bad small"; b.textContent="⚠ "+msgs.join(", "); td2.appendChild(b); }
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  var sum=document.createElement("p");
+  sum.className=problems?"bad":"ok";
+  sum.textContent=problems ? (problems+" linha(s) precisam de ajuste.") : (parsed.length+" participantes prontos ✓");
+  if(!problems && parsed.length<3){ sum.className="bad"; sum.textContent="Precisa de pelo menos 3 participantes."; }
+  box.appendChild(sum); box.appendChild(t);
+  $("#a-draw").disabled = problems>0 || parsed.length<3;
+}
+function sortear(ps){
+  var n=ps.length, idx=[];
+  for(var i=0;i<n;i++) idx.push(i);
+  for(var t=0;t<20000;t++){
+    for(var a=n-1;a>0;a--){ var j=rand(a+1); var tmp=idx[a]; idx[a]=idx[j]; idx[j]=tmp; }
+    var ok=true;
+    for(var g=0;g<n;g++){
+      var r=idx[g];
+      if(r===g || (ps[g].grupo && ps[g].grupo===ps[r].grupo)){ ok=false; break; }
+    }
+    if(ok) return idx.slice();
+  }
+  return null;
+}
+async function doDraw(){
+  var err=$("#a-derr"); err.textContent="";
+  if(state.links && state.links.length && !doDraw.confirm){
+    doDraw.confirm=true;
+    $("#a-draw").textContent="Já existe um sorteio. Toque de novo para refazer";
+    setTimeout(function(){ doDraw.confirm=false; $("#a-draw").textContent="🎲 Sortear e gerar os links"; }, 5000);
+    return;
+  }
+  doDraw.confirm=false;
+  var ps=parsed.slice();
+  var res=sortear(ps);
+  if(!res){ err.textContent="Não deu para sortear com esses grupos. Tem gente demais no mesmo grupo; ajuste e tente de novo."; return; }
+  var btn=$("#a-draw"); btn.disabled=true; btn.textContent="Gerando links…";
+  var prog=$("#a-prog"); prog.classList.remove("hidden"); var bar=prog.querySelector("i"); bar.style.width="0";
+  var links=[];
+  try{
+    for(var i=0;i<ps.length;i++){
+      var payload={d:ps[i].nome, r:ps[res[i]].nome};
+      if(state.ev) payload.e=state.ev;
+      if(state.dt) payload.t=state.dt;
+      if(state.vl) payload.v=state.vl;
+      var code=await lock(payload, ps[i].tel);
+      links.push({nome:ps[i].nome, tel:ps[i].tel, code:code, sent:false});
+      bar.style.width=Math.round((i+1)/ps.length*100)+"%";
+    }
+  }catch(e){
+    err.textContent="Não consegui gerar os links neste navegador. Tente no Chrome.";
+    btn.disabled=false; btn.textContent="🎲 Sortear e gerar os links"; return;
+  }
+  res=null;
+  state.links=links;
+  state.drawnAt=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  save(state);
+  btn.disabled=false; btn.textContent="🎲 Sortear e gerar os links";
+  setTimeout(function(){ prog.classList.add("hidden"); }, 600);
+  renderItems();
+  $("#a-send").scrollIntoView({behavior:"smooth"});
+}
+function linkFor(it){ return (state.base||BASE_URL).replace(/#.*$/,"")+"#"+it.code; }
+function msgFor(it){
+  var ev=state.ev||"Amigo Secreto da Família Schnoor Chiarello e agregados";
+  return "Oi, "+it.nome+"! 🎁\n\nVocê está no *"+ev+"*!\n\nToque no link abaixo, digite o número do seu celular e descubra quem você tirou:\n"+linkFor(it)+"\n\n🤫 Não conte para ninguém!";
+}
+function renderItems(){
+  var sec=$("#a-send"), box=$("#a-items");
+  box.textContent="";
+  if(!state.links||!state.links.length){ sec.classList.add("hidden"); return; }
+  sec.classList.remove("hidden");
+  if(!(state.base||BASE_URL)){
+    var w=document.createElement("p"); w.className="bad";
+    w.textContent="Preencha acima o endereço do site para gerar os botões de envio.";
+    box.appendChild(w);
+  }
+  var sent=state.links.filter(function(x){ return x.sent; }).length;
+  $("#a-drawn").textContent="Sorteio feito em "+(state.drawnAt||"")+" · "+sent+" de "+state.links.length+" enviados";
+  state.links.forEach(function(it,i){
+    var row=document.createElement("div"); row.className="item"+(it.sent?" sent":"");
+    var who=document.createElement("div"); who.className="who";
+    var b=document.createElement("b"); b.textContent=(it.sent?"✓ ":"")+it.nome;
+    var s=document.createElement("span"); s.textContent=fmtPhone(it.tel);
+    who.appendChild(b); who.appendChild(s);
+    if(!(state.base||BASE_URL)){ row.appendChild(who); box.appendChild(row); return; }
+    var wa=document.createElement("a"); wa.className="btn wa sm"; wa.target="_blank"; wa.rel="noopener";
+    wa.href="https://wa.me/"+waNumber(it.tel)+"?text="+encodeURIComponent(msgFor(it));
+    wa.textContent="Enviar no WhatsApp";
+    wa.addEventListener("click", function(){ state.links[i].sent=true; save(state); setTimeout(renderItems, 300); });
+    var cp=document.createElement("button"); cp.type="button"; cp.className="btn ghost sm"; cp.textContent="Copiar mensagem";
+    cp.addEventListener("click", function(){
+      var txt=msgFor(it);
+      navigator.clipboard.writeText(txt).then(function(){ cp.textContent="Copiada ✓"; setTimeout(function(){ cp.textContent="Copiar mensagem"; },1800); })
+      .catch(function(){
+        var ta=document.createElement("textarea"); ta.value=txt; ta.style.minHeight="120px"; row.appendChild(ta); ta.select();
+        cp.textContent="Selecione e copie abaixo";
+      });
+    });
+    row.appendChild(who); row.appendChild(wa); row.appendChild(cp);
+    box.appendChild(row);
+  });
+}
+function resetDraw(){
+  var b=$("#a-reset");
+  if(!resetDraw.confirm){
+    resetDraw.confirm=true; b.textContent="Tem certeza? Toque de novo para apagar";
+    setTimeout(function(){ resetDraw.confirm=false; b.textContent="Apagar sorteio e começar de novo"; }, 5000);
+    return;
+  }
+  resetDraw.confirm=false; b.textContent="Apagar sorteio e começar de novo";
+  delete state.links; delete state.drawnAt; save(state); renderItems();
+}
+
+route();
+})();
+</script>
+</body>
+</html>
