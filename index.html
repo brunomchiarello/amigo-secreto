@@ -151,12 +151,23 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
     <h2 id="g-hi"></h2>
     <p>Confira se não tem ninguém espiando 👀</p>
     <button id="g-show" class="btn block red" type="button">🎁 Revelar quem eu tirei</button>
+    <div id="w-box" class="hidden" style="text-align:left;margin-top:26px;padding-top:20px;border-top:2px dashed var(--line)">
+      <h2 style="font-size:20px">🎀 Minha lista de desejos</h2>
+      <p class="small muted">Escreva o que você gostaria de ganhar (tamanhos, cores, gostos). Quem tirou você vai ver.</p>
+      <textarea id="w-text" maxlength="500" style="min-height:110px" placeholder="Ex.: camisa tamanho M, livro de receitas, chocolate, meias…"></textarea>
+      <button id="w-save" class="btn sm" type="button" style="margin-top:10px">Salvar minha lista</button>
+      <span id="w-msg" class="small" style="margin-left:8px"></span>
+    </div>
   </section>
 
   <section id="g-reveal" class="card reveal hidden" aria-live="polite">
     <h2>Você tirou</h2>
     <div id="g-name" class="name"></div>
     <div id="g-meta" class="meta"></div>
+    <div id="g-wish" class="hidden" style="margin-top:18px;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;text-align:left;position:relative;z-index:2">
+      <div style="font-weight:800;color:#f5e6c4;margin-bottom:4px">🎀 Lista de desejos</div>
+      <div id="g-wishtxt" style="white-space:pre-wrap;word-break:break-word"></div>
+    </div>
     <p style="margin-top:20px;font-weight:700;color:#f5e6c4">🤫 Não conte para ninguém!</p>
     <div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:8px;position:relative;z-index:2">
       <button id="g-save" class="btn" type="button" style="background:#d6a23e;color:#1d2a24;min-width:240px">📸 Salvar no celular</button>
@@ -375,6 +386,13 @@ async function unlockPw(code, pw){
 }
 
 /* ---------- planilha de controle ---------- */
+async function getWish(id, nome){
+  var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, 12000);
+  try{
+    var res=await fetch(BACKEND+"?sorteio="+encodeURIComponent(id)+"&para="+encodeURIComponent(nome)+"&t="+Date.now(), {signal:ctl.signal});
+    var j=await res.json(); return String(j.desejo||"");
+  } catch(e){ return null; } finally { clearTimeout(t); }
+}
 function hasBackend(){ return /^https:\/\//.test(BACKEND); }
 function post(obj){
   if(!hasBackend()) return Promise.resolve(false);
@@ -463,6 +481,10 @@ $("#g-form").addEventListener("submit", async function(e){
   try{
     guestData=await unlock(guestCode, ph);
     if(guestData.i) post({tipo:"revelou", sorteio:guestData.i, nome:guestData.d, acao:"revelou"});
+    if(guestData.i && hasBackend()){
+      $("#w-box").classList.remove("hidden"); $("#w-text").value=""; $("#w-msg").textContent="";
+      getWish(guestData.i, guestData.d).then(function(t){ if(t && !$("#w-text").value) $("#w-text").value=t; });
+    }
     $("#g-form").classList.add("hidden");
     $("#g-hi").textContent="Olá, "+guestData.d+"! 👋";
     $("#g-hello").classList.remove("hidden");
@@ -480,6 +502,15 @@ $("#g-show").addEventListener("click", function(){
   if(guestData.t) meta.push("📅 "+guestData.t);
   if(guestData.v) meta.push("💰 Valor sugerido: "+guestData.v);
   $("#g-meta").textContent=meta.join("   ·   ");
+  var wb=$("#g-wish"); wb.classList.add("hidden");
+  if(guestData.i && hasBackend()){
+    getWish(guestData.i, guestData.r).then(function(t){
+      if(t===null) return;
+      $("#g-wishtxt").textContent = t || guestData.r+" ainda não escreveu a lista de desejos. Volte mais tarde para conferir.";
+      $("#g-wishtxt").style.opacity = t ? "1" : ".8";
+      wb.classList.remove("hidden");
+    });
+  }
   box.querySelectorAll(".conf").forEach(function(c){ c.remove(); });
   var colors=["#d6a23e","#e8604f","#f5e6c4","#7fc79a","#ffffff"];
   for(var i=0;i<36;i++){
@@ -578,6 +609,14 @@ $("#g-save").addEventListener("click", async function(){
   btn.disabled=false; btn.textContent="📸 Salvar no celular";
 });
 
+$("#w-save").addEventListener("click", async function(){
+  if(!guestData||!guestData.i) return;
+  var btn=this, msg=$("#w-msg"); btn.disabled=true; msg.className="small"; msg.textContent="Salvando…";
+  var ok=await post({tipo:"desejo", sorteio:guestData.i, nome:guestData.d, texto:$("#w-text").value.slice(0,500)});
+  msg.className="small "+(ok?"ok":"bad");
+  msg.textContent= ok ? "✓ Lista salva!" : "Não consegui salvar. Tente de novo.";
+  btn.disabled=false;
+});
 $("#g-hide").addEventListener("click", function(){
   $("#g-reveal").classList.add("hidden");
   $("#g-hello").classList.remove("hidden");

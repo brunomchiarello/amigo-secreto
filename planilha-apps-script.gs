@@ -13,6 +13,7 @@
 
 var ABA_REVELACOES = 'Revelações';
 var ABA_SORTEIOS = 'Sorteios';
+var ABA_DESEJOS = 'Desejos';
 
 function aba_(nome, cabecalho) {
   var ss = SpreadsheetApp.getActive();
@@ -38,6 +39,18 @@ function doPost(e) {
     if (d.tipo === 'revelou') {
       aba_(ABA_REVELACOES, ['Data/hora', 'Sorteio', 'Participante', 'Ação'])
         .appendRow([new Date(), limpa_(d.sorteio, 20), limpa_(d.nome, 80), limpa_(d.acao, 30)]);
+    } else if (d.tipo === 'desejo') {
+      var sh = aba_(ABA_DESEJOS, ['Data/hora', 'Sorteio', 'Participante', 'Lista de desejos']);
+      var sid = limpa_(d.sorteio, 20), nome = limpa_(d.nome, 80), texto = limpa_(d.texto, 500);
+      var achou = 0;
+      if (sh.getLastRow() > 1) {
+        var vals = sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues();
+        for (var i = 0; i < vals.length; i++) {
+          if (String(vals[i][0]) === sid && String(vals[i][1]) === nome) { achou = i + 2; break; }
+        }
+      }
+      if (achou) sh.getRange(achou, 1, 1, 4).setValues([[new Date(), sid, nome, texto]]);
+      else sh.appendRow([new Date(), sid, nome, texto]);
     } else if (d.tipo === 'sorteio') {
       aba_(ABA_SORTEIOS, ['Data/hora', 'Sorteio', 'Participantes', 'Pacote (criptografado)', 'ts'])
         .appendRow([new Date(), limpa_(d.sorteio, 20), limpa_(d.participantes, 5000), limpa_(d.pacote, 49000), Number(d.ts) || 0]);
@@ -53,6 +66,18 @@ function doGet(e) {
   var id = String((e.parameter && e.parameter.sorteio) || '');
   var out = { sorteio: id, revelacoes: [], ultimo: null };
   var ss = SpreadsheetApp.getActive();
+
+  var para = String((e.parameter && e.parameter.para) || '');
+  if (para) {
+    var w = ss.getSheetByName(ABA_DESEJOS), desejo = '';
+    if (w && w.getLastRow() > 1) {
+      w.getRange(2, 2, w.getLastRow() - 1, 3).getValues().forEach(function (row) {
+        if (String(row[0]) === id && String(row[1]) === para) desejo = String(row[2]);
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ desejo: desejo }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 
   var s = ss.getSheetByName(ABA_SORTEIOS);
   if (s && s.getLastRow() > 1) {
