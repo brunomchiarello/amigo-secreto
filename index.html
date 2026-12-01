@@ -237,6 +237,12 @@ Lucas (neto); 48991114444"></textarea>
   <section class="card">
     <h2>3. Sortear</h2>
     <p class="small muted">Gera um link exclusivo para cada pessoa. Ninguém tira a si mesmo nem alguém do mesmo grupo.</p>
+    <div class="field" style="margin-top:14px">
+      <label for="a-fixed">Pares combinados (opcional)</label>
+      <textarea id="a-fixed" spellcheck="false" style="min-height:70px" placeholder="Um por linha: Nome → Nome&#10;Ex.: Bruno → Fulana"></textarea>
+      <p class="small muted" style="margin-top:6px">Quem tira quem já fica definido. O restante é sorteado normalmente. Use os nomes exatamente como na lista. O registro da Auditoria marca esses pares como combinados.</p>
+      <div id="a-ferr" class="err"></div>
+    </div>
     <button id="a-draw" class="btn block" type="button" disabled>🎲 Sortear e gerar os links</button>
     <div id="a-prog" class="progress hidden"><i></i></div>
     <div id="a-derr" class="err"></div>
@@ -632,6 +638,7 @@ function initAdmin(){
       var k=["ev","dt","vl"][i];
       $(id).addEventListener("input", function(e){ state[k]=e.target.value; save(state); });
     });
+    $("#a-fixed").addEventListener("input", function(e){ state.fixed=e.target.value; save(state); $("#a-ferr").textContent=""; });
     $("#a-list").addEventListener("input", function(e){ state.lista=e.target.value; save(state); check(); });
     $("#a-base").addEventListener("input", function(e){ state.base=e.target.value.trim(); save(state); renderItems(); });
     $("#a-draw").addEventListener("click", doDraw);
@@ -641,6 +648,7 @@ function initAdmin(){
   $("#a-dt").value=state.dt||"";
   $("#a-vl").value=state.vl||"";
   $("#a-list").value=state.lista||"";
+  $("#a-fixed").value=state.fixed||"";
   $("#a-base").value=state.base||BASE_URL;
   check();
   renderItems();
@@ -686,15 +694,36 @@ function check(){
   box.appendChild(sum); box.appendChild(t);
   $("#a-draw").disabled = problems>0 || parsed.length<3;
 }
-function sortear(ps){
-  var n=ps.length, idx=[];
-  for(var i=0;i<n;i++) idx.push(i);
+function norm(x){ return String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(); }
+function parseFixed(txt, ps){
+  var fixed={}, usedR={}, lines=String(txt||"").split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+  function find(n){ var k=norm(n); for(var i=0;i<ps.length;i++) if(norm(ps[i].nome)===k) return i; return -1; }
+  for(var i=0;i<lines.length;i++){
+    var parts=lines[i].split(/\s*(?:→|->|=>|>)\s*/);
+    if(parts.length!==2) return {erro:"Não entendi a linha: “"+lines[i]+"”. Use o formato Nome → Nome."};
+    var a=find(parts[0]), b=find(parts[1]);
+    if(a<0) return {erro:"“"+parts[0]+"” não está na lista de participantes."};
+    if(b<0) return {erro:"“"+parts[1]+"” não está na lista de participantes."};
+    if(a===b) return {erro:"Ninguém pode tirar a si mesmo ("+parts[0]+")."};
+    if(fixed[a]!==undefined) return {erro:parts[0]+" aparece mais de uma vez como quem tira."};
+    if(usedR[b]) return {erro:parts[1]+" aparece mais de uma vez como quem é tirado."};
+    fixed[a]=b; usedR[b]=1;
+  }
+  return {fixed:fixed};
+}
+function sortear(ps, fixed){
+  fixed=fixed||{};
+  var n=ps.length, idx=new Array(n), freeG=[], freeR=[];
+  for(var i=0;i<n;i++){ if(fixed[i]!==undefined) idx[i]=fixed[i]; else freeG.push(i); }
+  var taken={}; Object.keys(fixed).forEach(function(k){ taken[fixed[k]]=1; });
+  for(var i=0;i<n;i++) if(!taken[i]) freeR.push(i);
   for(var t=0;t<20000;t++){
-    for(var a=n-1;a>0;a--){ var j=rand(a+1); var tmp=idx[a]; idx[a]=idx[j]; idx[j]=tmp; }
+    for(var a=freeR.length-1;a>0;a--){ var j=rand(a+1); var tmp=freeR[a]; freeR[a]=freeR[j]; freeR[j]=tmp; }
     var ok=true;
-    for(var g=0;g<n;g++){
-      var r=idx[g];
+    for(var k=0;k<freeG.length;k++){
+      var g=freeG[k], r=freeR[k];
       if(r===g || (ps[g].grupo && ps[g].grupo===ps[r].grupo)){ ok=false; break; }
+      idx[g]=r;
     }
     if(ok) return idx.slice();
   }
@@ -711,7 +740,10 @@ async function doDraw(){
   doDraw.confirm=false;
   if(!adminPw){ err.textContent="Saia e entre de novo com a senha antes de sortear."; return; }
   var ps=parsed.slice();
-  var res=sortear(ps);
+  $("#a-ferr").textContent="";
+  var fx=parseFixed(state.fixed, ps);
+  if(fx.erro){ $("#a-ferr").textContent=fx.erro; return; }
+  var res=sortear(ps, fx.fixed);
   if(!res){ err.textContent="Não deu para sortear com esses grupos. Tem gente demais no mesmo grupo; ajuste e tente de novo."; return; }
   var btn=$("#a-draw"); btn.disabled=true; btn.textContent="Gerando links…";
   var prog=$("#a-prog"); prog.classList.remove("hidden"); var bar=prog.querySelector("i"); bar.style.width="0";
@@ -719,7 +751,7 @@ async function doDraw(){
   try{
     for(var i=0;i<ps.length;i++){
       var payload={d:ps[i].nome, r:ps[res[i]].nome, i:drawId};
-      audit.push({d:ps[i].nome, r:ps[res[i]].nome});
+      audit.push(fx.fixed[i]!==undefined ? {d:ps[i].nome, r:ps[res[i]].nome, f:1} : {d:ps[i].nome, r:ps[res[i]].nome});
       if(state.ev) payload.e=state.ev;
       if(state.dt) payload.t=state.dt;
       if(state.vl) payload.v=state.vl;
@@ -857,7 +889,7 @@ $("#u-form").addEventListener("submit", async function(e){
   var body=$("#u-body"); body.textContent="";
   rows.slice().sort(function(a,b){ return a.d.localeCompare(b.d,"pt-BR"); }).forEach(function(x){
     var tr=document.createElement("tr");
-    [x.d,"→",x.r].forEach(function(v){ var td=document.createElement("td"); td.textContent=v; tr.appendChild(td); });
+    [x.d,"→",x.r+(x.f?"  (par combinado)":"")].forEach(function(v){ var td=document.createElement("td"); td.textContent=v; tr.appendChild(td); });
     body.appendChild(tr);
   });
   var givers={}, recv={}, ok=true;
