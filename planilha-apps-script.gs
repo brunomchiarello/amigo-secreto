@@ -1,8 +1,9 @@
 /**
  * Amigo Secreto da Família Chiarello Schnoor — planilha de controle
  *
- * Registra quem já revelou o amigo secreto e guarda o registro de
- * auditoria do sorteio (criptografado com a senha do organizador).
+ * Aba "Revelações": quem já abriu o link e viu quem tirou.
+ * Aba "Sorteios": cada sorteio feito. A coluna "Pacote" guarda os links
+ * e a auditoria, criptografados com a senha do organizador.
  *
  * Instalação: Extensões > Apps Script, cole este código, salve e
  * Implantar > Nova implantação > App da Web
@@ -38,8 +39,8 @@ function doPost(e) {
       aba_(ABA_REVELACOES, ['Data/hora', 'Sorteio', 'Participante', 'Ação'])
         .appendRow([new Date(), limpa_(d.sorteio, 20), limpa_(d.nome, 80), limpa_(d.acao, 30)]);
     } else if (d.tipo === 'sorteio') {
-      aba_(ABA_SORTEIOS, ['Data/hora', 'Sorteio', 'Participantes', 'Auditoria (criptografada)'])
-        .appendRow([new Date(), limpa_(d.sorteio, 20), limpa_(d.participantes, 5000), limpa_(d.auditoria, 45000)]);
+      aba_(ABA_SORTEIOS, ['Data/hora', 'Sorteio', 'Participantes', 'Pacote (criptografado)', 'ts'])
+        .appendRow([new Date(), limpa_(d.sorteio, 20), limpa_(d.participantes, 5000), limpa_(d.pacote, 49000), Number(d.ts) || 0]);
     }
   } finally {
     lock.releaseLock();
@@ -50,19 +51,22 @@ function doPost(e) {
 
 function doGet(e) {
   var id = String((e.parameter && e.parameter.sorteio) || '');
-  var out = { revelacoes: [], auditoria: null };
+  var out = { sorteio: id, revelacoes: [], ultimo: null };
   var ss = SpreadsheetApp.getActive();
 
-  var r = ss.getSheetByName(ABA_REVELACOES);
-  if (r && r.getLastRow() > 1) {
-    r.getRange(2, 1, r.getLastRow() - 1, 4).getValues().forEach(function (row) {
-      if (String(row[1]) === id) out.revelacoes.push({ quando: row[0], nome: row[2], acao: row[3] });
-    });
-  }
   var s = ss.getSheetByName(ABA_SORTEIOS);
   if (s && s.getLastRow() > 1) {
-    s.getRange(2, 1, s.getLastRow() - 1, 4).getValues().forEach(function (row) {
-      if (String(row[1]) === id) out.auditoria = row[3];
+    s.getRange(2, 1, s.getLastRow() - 1, 5).getValues().forEach(function (row) {
+      var ts = Number(row[4]) || 0;
+      if (!out.ultimo || ts > out.ultimo.ts) {
+        out.ultimo = { sorteio: String(row[1]), ts: ts, pacote: String(row[3]) };
+      }
+    });
+  }
+  var r = ss.getSheetByName(ABA_REVELACOES);
+  if (id && r && r.getLastRow() > 1) {
+    r.getRange(2, 1, r.getLastRow() - 1, 4).getValues().forEach(function (row) {
+      if (String(row[1]) === id) out.revelacoes.push({ quando: row[0], nome: row[2], acao: row[3] });
     });
   }
   return ContentService.createTextOutput(JSON.stringify(out))

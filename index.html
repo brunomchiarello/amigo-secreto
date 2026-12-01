@@ -194,6 +194,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
   </div>
   <p class="muted" style="margin-top:14px">O sorteio acontece aqui no seu aparelho e cada resultado fica trancado com o celular da pessoa. O resultado completo só aparece na aba Auditoria, com a senha.</p>
 
+  <p id="a-sync" class="small muted" style="margin:0 0 -6px"></p>
   <nav class="tabs" role="tablist">
     <button class="tab on" type="button" data-tab="t-sorteio">🎲 Sorteio</button>
     <button class="tab" type="button" data-tab="t-acomp">👀 Acompanhamento</button>
@@ -383,7 +384,7 @@ function post(obj){
 async function getData(drawId){
   var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, 15000);
   try{
-    var res=await fetch(BACKEND+"?sorteio="+encodeURIComponent(drawId)+"&t="+Date.now(), {signal:ctl.signal});
+    var res=await fetch(BACKEND+"?sorteio="+encodeURIComponent(drawId||"")+"&t="+Date.now(), {signal:ctl.signal});
     return await res.json();
   } finally { clearTimeout(t); }
 }
@@ -407,7 +408,7 @@ var authed=false, adminPw="";
 try{ adminPw=sessionStorage.getItem("amigoSecreto.pw")||""; }catch(e){}
 function isAuthed(){
   if(authed) return true;
-  try{ if(sessionStorage.getItem("amigoSecreto.auth")===ADMIN_HASH) authed=true; }catch(e){}
+  try{ if(sessionStorage.getItem("amigoSecreto.auth")===ADMIN_HASH && adminPw) authed=true; }catch(e){}
   return authed;
 }
 async function sha(txt){
@@ -604,6 +605,8 @@ function initAdmin(){
   $("#a-base").value=state.base||BASE_URL;
   check();
   renderItems();
+  if(hasBackend()) sync().catch(function(){ setSync("Não consegui falar com a planilha agora.", true); });
+  else setSync("Planilha de controle ainda não conectada.", true);
 }
 function parseList(txt){
   return String(txt||"").split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){
@@ -667,6 +670,7 @@ async function doDraw(){
     return;
   }
   doDraw.confirm=false;
+  if(!adminPw){ err.textContent="Saia e entre de novo com a senha antes de sortear."; return; }
   var ps=parsed.slice();
   var res=sortear(ps);
   if(!res){ err.textContent="Não deu para sortear com esses grupos. Tem gente demais no mesmo grupo; ajuste e tente de novo."; return; }
@@ -689,20 +693,48 @@ async function doDraw(){
     btn.disabled=false; btn.textContent="🎲 Sortear e gerar os links"; return;
   }
   res=null;
-  var auditCode=null;
-  try{ if(adminPw) auditCode=await lockPw(audit, adminPw); }catch(e){}
+  var ts=Date.now();
+  var drawnAt=new Date(ts).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  var pacote=null;
+  try{
+    pacote=await lockPw({ts:ts, drawnAt:drawnAt, ev:state.ev||"", dt:state.dt||"", vl:state.vl||"",
+      links:links.map(function(l){ return {nome:l.nome, tel:l.tel, code:l.code}; }), audit:audit}, adminPw);
+  }catch(e){}
   audit=null;
-  state.links=links;
-  state.drawId=drawId;
-  state.audit=auditCode;
-  post({tipo:"sorteio", sorteio:drawId, participantes:links.map(function(l){ return l.nome; }).join(", "), auditoria:auditCode||""});
-  state.drawnAt=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  state.links=links; state.drawId=drawId; state.ts=ts; state.drawnAt=drawnAt; state.pacote=pacote; delete state.audit;
   save(state);
+  if(pacote){
+    post({tipo:"sorteio", sorteio:drawId, ts:ts, participantes:links.map(function(l){ return l.nome; }).join(", "), pacote:pacote})
+      .then(function(ok){ setSync(ok ? "✓ Sorteio enviado para a planilha." : "⚠ Não consegui guardar na planilha. Confira a internet e sorteie de novo.", !ok); });
+  }
   btn.disabled=false; btn.textContent="🎲 Sortear e gerar os links";
   setTimeout(function(){ prog.classList.add("hidden"); }, 600);
   renderItems();
   $("#a-send").scrollIntoView({behavior:"smooth"});
 }
+/* ---------- sincronização com a planilha ---------- */
+function setSync(txt, bad){ var el=$("#a-sync"); if(!el) return; el.textContent=txt||""; el.className="small "+(bad?"bad":"muted"); }
+function fillEventInputs(){ $("#a-ev").value=state.ev||""; $("#a-dt").value=state.dt||""; $("#a-vl").value=state.vl||""; }
+async function sync(){
+  if(!hasBackend()||!adminPw) return null;
+  var d=await getData(state.drawId||"");
+  var u=d && d.ultimo;
+  if(u && u.pacote && Number(u.ts)>Math.max(state.ts||0, state.resetAt||0)){
+    var pack=await unlockPw(String(u.pacote), adminPw);
+    var sentPrev={};
+    if(state.drawId===u.sorteio) (state.links||[]).forEach(function(l){ if(l.sent) sentPrev[l.nome]=1; });
+    state.links=pack.links.map(function(l){ return {nome:l.nome, tel:l.tel, code:l.code, sent:!!sentPrev[l.nome]}; });
+    state.drawId=String(u.sorteio); state.ts=pack.ts; state.drawnAt=pack.drawnAt; state.pacote=String(u.pacote);
+    state.ev=pack.ev; state.dt=pack.dt; state.vl=pack.vl; delete state.audit;
+    save(state); fillEventInputs(); renderItems();
+    d=await getData(state.drawId);
+    setSync("✓ Sorteio de "+(state.drawnAt||"")+" recuperado da planilha.");
+  } else if(state.drawId && d && d.sorteio!==state.drawId){
+    d=await getData(state.drawId);
+  }
+  return d;
+}
+
 /* ---------- abas ---------- */
 function showTab(id){
   document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===id); });
@@ -724,14 +756,15 @@ function cobrarMsg(it){
 function note(box, txt, cls){ var p=document.createElement("p"); p.className=cls||"muted"; p.textContent=txt; box.appendChild(p); }
 async function loadTracking(){
   var sum=$("#m-summary"), list=$("#m-list"); sum.textContent=""; list.textContent="";
-  if(!state.links||!state.links.length){ note(sum,"Ainda não tem sorteio feito neste aparelho. Faça o sorteio na aba Sorteio."); return; }
   if(!hasBackend()){ note(sum,"A planilha de controle ainda não está conectada, então não dá para acompanhar.","bad"); return; }
-  if(!state.drawId){ note(sum,"Este sorteio foi feito antes do acompanhamento existir. Para acompanhar, faça um novo sorteio e reenvie os links.","bad"); return; }
   note(sum,"Carregando…");
   var data;
-  try{ data=await getData(state.drawId); }
+  try{ data=await sync(); }
   catch(e){ sum.textContent=""; note(sum,"Não consegui falar com a planilha agora. Toque em Atualizar para tentar de novo.","bad"); return; }
   sum.textContent="";
+  if(!state.links||!state.links.length){ note(sum,"Ainda não tem sorteio feito. Faça o sorteio na aba Sorteio."); return; }
+  if(!state.drawId){ note(sum,"Este sorteio foi feito antes do acompanhamento existir. Para acompanhar, faça um novo sorteio e reenvie os links.","bad"); return; }
+  data=data||{};
   var first={}, saved={};
   (data.revelacoes||[]).forEach(function(x){
     var k=String(x.nome).toLowerCase();
@@ -777,13 +810,11 @@ $("#u-form").addEventListener("submit", async function(e){
   var err=$("#u-err"); err.textContent="";
   var pw=$("#u-pass").value.trim();
   if(await sha("amigo-secreto-admin:"+pw)!==ADMIN_HASH){ err.textContent="Senha incorreta."; return; }
-  var code=state.audit, origem="deste aparelho";
-  if(!code && state.drawId && hasBackend()){
-    try{ var d=await getData(state.drawId); code=d.auditoria; origem="da planilha"; }catch(x){}
-  }
+  try{ await sync(); }catch(x){}
+  var code=state.pacote||state.audit;
   if(!code){ err.textContent = state.links&&state.links.length ? "Este sorteio foi feito antes da auditoria existir. Faça um novo sorteio para ter esse registro." : "Ainda não tem sorteio feito."; return; }
   var rows;
-  try{ rows=await unlockPw(code, pw); }catch(x){ err.textContent="Não consegui abrir o registro do sorteio."; return; }
+  try{ var res=await unlockPw(code, pw); rows=Array.isArray(res)?res:res.audit; }catch(x){ err.textContent="Não consegui abrir o registro do sorteio."; return; }
   var body=$("#u-body"); body.textContent="";
   rows.slice().sort(function(a,b){ return a.d.localeCompare(b.d,"pt-BR"); }).forEach(function(x){
     var tr=document.createElement("tr");
@@ -794,7 +825,7 @@ $("#u-form").addEventListener("submit", async function(e){
   rows.forEach(function(x){ if(x.d===x.r) ok=false; givers[x.d]=1; recv[x.r]=(recv[x.r]||0)+1; });
   Object.keys(recv).forEach(function(k){ if(recv[k]!==1||!givers[k]) ok=false; });
   if(Object.keys(givers).length!==Object.keys(recv).length) ok=false;
-  $("#u-info").textContent="Sorteio de "+(state.drawnAt||"")+" · "+rows.length+" participantes · registro "+origem;
+  $("#u-info").textContent="Sorteio de "+(state.drawnAt||"")+" · "+rows.length+" participantes";
   var chk=$("#u-check"); chk.className="small "+(ok?"ok":"bad");
   chk.textContent= ok ? "✓ Conferido: ninguém tirou a si mesmo e cada pessoa foi tirada exatamente uma vez." : "⚠ Algo não bate neste sorteio. Recomendo sortear de novo.";
   $("#u-form").classList.add("hidden"); $("#u-out").classList.remove("hidden");
@@ -849,7 +880,8 @@ function resetDraw(){
     return;
   }
   resetDraw.confirm=false; b.textContent="Apagar sorteio e começar de novo";
-  delete state.links; delete state.drawnAt; delete state.drawId; delete state.audit; save(state); renderItems();
+  delete state.links; delete state.drawnAt; delete state.drawId; delete state.audit; delete state.pacote; delete state.ts;
+  state.resetAt=Date.now(); save(state); renderItems();
 }
 
 route();
