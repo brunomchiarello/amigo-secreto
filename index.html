@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amigo Secreto da Família Schnoor Chiarello</title>
+<title>Amigo Secreto da Família Chiarello Schnoor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -87,6 +87,19 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .hero .ribbon{justify-content:center}
 .adminhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .adminhead>div{flex:1 1 300px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.tab{font:inherit;font-weight:800;font-size:16px;border:2px solid var(--line);background:var(--card);color:var(--green);border-radius:99px;padding:10px 18px;cursor:pointer}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1 1 140px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1;color:var(--green)}
+.stat span{font-size:14px;color:var(--muted);font-weight:700}
+.stat.warn b{color:var(--red)}
+.status{font-size:14px;font-weight:700}
+.status.ok{color:var(--green2)}
+.status.wait{color:var(--red)}
+.audit td:nth-child(2){color:var(--muted);text-align:center;width:40px}
+.audit td{font-size:17px}
 .progress{height:10px;background:#ece3cf;border-radius:99px;overflow:hidden;margin-top:12px}
 .progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
 </style>
@@ -105,9 +118,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 <!-- ============ TELA INICIAL (sem link) ============ -->
 <main id="v-home" class="wrap hidden">
   <div class="hero">
-  <figure class="polaroid"><img src="familia.jpg" alt="Foto da família"><figcaption>Família Schnoor Chiarello 💛</figcaption></figure>
+  <figure class="polaroid"><img src="familia.jpg" alt="Foto da família"><figcaption>Família Chiarello Schnoor 💛</figcaption></figure>
   <div class="ribbon">🎁 Amigo Secreto</div>
-  <h1>Amigo Secreto da Família Schnoor Chiarello</h1>
+  <h1>Amigo Secreto da Família Chiarello Schnoor</h1>
   <p class="sub">e agregados: Alves, Silva e Gomes<em>(por ordem de chegada)</em></p>
   </div>
   <div class="card">
@@ -120,9 +133,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 <!-- ============ TELA DO PARTICIPANTE ============ -->
 <main id="v-guest" class="wrap hidden">
   <div class="hero">
-  <figure class="polaroid"><img src="familia.jpg" alt="Foto da família"><figcaption>Família Schnoor Chiarello 💛</figcaption></figure>
+  <figure class="polaroid"><img src="familia.jpg" alt="Foto da família"><figcaption>Família Chiarello Schnoor 💛</figcaption></figure>
   <div class="ribbon">🎁 Amigo Secreto</div>
-  <h1 id="g-title">Amigo Secreto da Família Schnoor Chiarello</h1>
+  <h1 id="g-title">Amigo Secreto da Família Chiarello Schnoor</h1>
   <p class="sub">e agregados: Alves, Silva e Gomes<em>(por ordem de chegada)</em></p>
   </div>
 
@@ -175,16 +188,23 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
   <figure class="polaroid mini"><img src="familia.jpg" alt="Foto da família"></figure>
   <div>
   <div class="ribbon">Área do organizador</div>
-  <h1>Amigo Secreto da Família Schnoor Chiarello</h1>
+  <h1>Amigo Secreto da Família Chiarello Schnoor</h1>
   <p class="sub">e agregados: Alves, Silva e Gomes<em>(por ordem de chegada)</em></p>
   </div>
   </div>
-  <p class="muted" style="margin-top:14px">O sorteio acontece aqui no seu aparelho e cada resultado fica trancado com o celular da pessoa. Nem você consegue ver quem tirou quem.</p>
+  <p class="muted" style="margin-top:14px">O sorteio acontece aqui no seu aparelho e cada resultado fica trancado com o celular da pessoa. O resultado completo só aparece na aba Auditoria, com a senha.</p>
 
+  <nav class="tabs" role="tablist">
+    <button class="tab on" type="button" data-tab="t-sorteio">🎲 Sorteio</button>
+    <button class="tab" type="button" data-tab="t-acomp">👀 Acompanhamento</button>
+    <button class="tab" type="button" data-tab="t-audit">🔐 Auditoria</button>
+  </nav>
+
+  <div id="t-sorteio">
   <section class="card">
     <h2>1. O evento</h2>
     <div class="row">
-      <div class="field"><label for="a-ev">Nome</label><input id="a-ev" placeholder="Amigo Secreto da Família Schnoor Chiarello e agregados"></div>
+      <div class="field"><label for="a-ev">Nome</label><input id="a-ev" placeholder="Amigo Secreto da Família Chiarello Schnoor e agregados"></div>
       <div class="field"><label for="a-dt">Data da troca</label><input id="a-dt" placeholder="24/12 às 20h"></div>
       <div class="field"><label for="a-vl">Valor sugerido</label><input id="a-vl" placeholder="R$ 100"></div>
     </div>
@@ -226,6 +246,41 @@ Lucas (neto); 48991114444"></textarea>
     <p class="small muted" style="margin-top:12px">Atenção: se você sortear de novo, os links antigos continuam abrindo o sorteio antigo. Nesse caso, avise todo mundo para usar só o link novo.</p>
   </section>
 
+  </div>
+
+  <!-- acompanhamento -->
+  <div id="t-acomp" class="hidden">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0">Quem já viu o amigo secreto</h2>
+        <button id="m-refresh" class="btn ghost sm" type="button">↻ Atualizar</button>
+      </div>
+      <p class="small muted" style="margin:6px 0 14px">Mostra quem já abriu o link e revelou. O nome que a pessoa tirou não aparece aqui.</p>
+      <div id="m-summary"></div>
+      <div id="m-list" class="list" style="margin-top:16px"></div>
+    </section>
+  </div>
+
+  <!-- auditoria -->
+  <div id="t-audit" class="hidden">
+    <section class="card">
+      <h2>Quem tirou quem</h2>
+      <p class="small muted">Use só em caso de necessidade, como alguém que perdeu o resultado ou uma dúvida sobre o sorteio. Ao abrir, o resultado completo aparece na tela.</p>
+      <form id="u-form" autocomplete="off" style="margin-top:12px">
+        <label for="u-pass">Confirme a senha do organizador</label>
+        <input id="u-pass" type="password">
+        <div id="u-err" class="err" role="alert"></div>
+        <button class="btn red" type="submit">🔓 Mostrar resultado completo</button>
+      </form>
+      <div id="u-out" class="hidden" style="margin-top:6px">
+        <p id="u-info" class="small muted"></p>
+        <table class="audit"><thead><tr><th>Participante</th><th></th><th>Tirou</th></tr></thead><tbody id="u-body"></tbody></table>
+        <p id="u-check" class="small" style="margin-top:12px"></p>
+        <button id="u-hide" class="btn ghost sm" type="button" style="margin-top:6px">Esconder</button>
+      </div>
+    </section>
+  </div>
+
   <p class="foot"><a href="#">Ver tela do participante</a> · <a href="#" id="a-logout">Sair</a></p>
 </main>
 
@@ -236,6 +291,7 @@ var BASE_URL = (function(){
   try{ if(/^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname)) return location.href.split("#")[0]; }catch(e){}
   return "";
 })();
+var BACKEND = "__BACKEND__";
 var ADMIN_HASH = "6b0639309cbf3bdb5975f0944e36ff1ca38fab5dca83b9103746382c867c8633";
 var ITER = 120000;
 var STORE = "amigoSecreto.v1";
@@ -284,8 +340,9 @@ function load(){ try{ return JSON.parse(localStorage.getItem(STORE)||"{}")||{}; 
 function save(st){ try{ localStorage.setItem(STORE, JSON.stringify(st)); }catch(e){} }
 
 /* ---------- criptografia ---------- */
-async function deriveKey(phone, salt){
-  var base = await crypto.subtle.importKey("raw", te.encode("amigo-secreto:"+key8(phone)), "PBKDF2", false, ["deriveKey"]);
+async function deriveKey(phone, salt){ return deriveRaw("amigo-secreto:"+key8(phone), salt); }
+async function deriveRaw(secret, salt){
+  var base = await crypto.subtle.importKey("raw", te.encode(secret), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey({name:"PBKDF2", salt:salt, iterations:ITER, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
 }
 async function lock(obj, phone){
@@ -300,6 +357,35 @@ async function unlock(code, phone){
   var key=await deriveKey(phone, all.slice(0,8));
   var pt=await crypto.subtle.decrypt({name:"AES-GCM", iv:all.slice(8,20)}, key, all.slice(20));
   return JSON.parse(td.decode(pt));
+}
+
+async function lockPw(obj, pw){
+  var salt=randBytes(8), iv=randBytes(12);
+  var key=await deriveRaw("amigo-secreto-auditoria:"+pw, salt);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, te.encode(JSON.stringify(obj))));
+  var all=new Uint8Array(20+ct.length); all.set(salt,0); all.set(iv,8); all.set(ct,20);
+  return "au"+b32enc(all);
+}
+async function unlockPw(code, pw){
+  var all=b32dec(code.slice(2));
+  var key=await deriveRaw("amigo-secreto-auditoria:"+pw, all.slice(0,8));
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM", iv:all.slice(8,20)}, key, all.slice(20));
+  return JSON.parse(td.decode(pt));
+}
+
+/* ---------- planilha de controle ---------- */
+function hasBackend(){ return /^https:\/\//.test(BACKEND); }
+function post(obj){
+  if(!hasBackend()) return Promise.resolve(false);
+  return fetch(BACKEND, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(obj), keepalive:true})
+    .then(function(){ return true; }).catch(function(){ return false; });
+}
+async function getData(drawId){
+  var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, 15000);
+  try{
+    var res=await fetch(BACKEND+"?sorteio="+encodeURIComponent(drawId)+"&t="+Date.now(), {signal:ctl.signal});
+    return await res.json();
+  } finally { clearTimeout(t); }
 }
 
 /* ---------- roteamento ---------- */
@@ -317,7 +403,8 @@ function route(){
 window.addEventListener("hashchange", route);
 
 /* ---------- senha ---------- */
-var authed=false;
+var authed=false, adminPw="";
+try{ adminPw=sessionStorage.getItem("amigoSecreto.pw")||""; }catch(e){}
 function isAuthed(){
   if(authed) return true;
   try{ if(sessionStorage.getItem("amigoSecreto.auth")===ADMIN_HASH) authed=true; }catch(e){}
@@ -331,15 +418,15 @@ $("#l-form").addEventListener("submit", async function(e){
   e.preventDefault();
   var h=await sha("amigo-secreto-admin:"+$("#l-pass").value.trim());
   if(h===ADMIN_HASH){
-    authed=true;
-    try{ sessionStorage.setItem("amigoSecreto.auth", h); }catch(err){}
+    authed=true; adminPw=$("#l-pass").value.trim();
+    try{ sessionStorage.setItem("amigoSecreto.auth", h); sessionStorage.setItem("amigoSecreto.pw", adminPw); }catch(err){}
     route();
   } else {
     $("#l-err").textContent="Senha incorreta.";
   }
 });
 $("#a-logout").addEventListener("click", function(){
-  authed=false; try{ sessionStorage.removeItem("amigoSecreto.auth"); }catch(e){}
+  authed=false; adminPw=""; try{ sessionStorage.removeItem("amigoSecreto.auth"); sessionStorage.removeItem("amigoSecreto.pw"); }catch(e){}
 });
 
 /* ---------- participante ---------- */
@@ -374,6 +461,7 @@ $("#g-form").addEventListener("submit", async function(e){
   var btn=$("#g-btn"); btn.disabled=true; btn.textContent="Conferindo…";
   try{
     guestData=await unlock(guestCode, ph);
+    if(guestData.i) post({tipo:"revelou", sorteio:guestData.i, nome:guestData.d, acao:"revelou"});
     $("#g-form").classList.add("hidden");
     $("#g-hi").textContent="Olá, "+guestData.d+"! 👋";
     $("#g-hello").classList.remove("hidden");
@@ -435,7 +523,7 @@ async function makeImage(){
     x.fillStyle="#fff"; x.fillRect(-180,-190,360,400);
     x.shadowColor="transparent"; x.drawImage(img,-162,-172,324,324);
     x.fillStyle="#1f4d3a"; x.font="600 26px Fraunces, Georgia, serif"; x.textAlign="center";
-    x.fillText("Família Schnoor Chiarello", 0, 190);
+    x.fillText("Família Chiarello Schnoor", 0, 190);
     x.fillStyle="rgba(214,162,62,.75)"; x.fillRect(-55,-205,110,32);
     x.restore();
   }
@@ -444,7 +532,7 @@ async function makeImage(){
   x.fillStyle="#f5e6c4"; x.font="800 30px Nunito, sans-serif";
   x.fillText("🎁  AMIGO SECRETO", W/2, y); y+=60;
   x.fillStyle="#ffffff"; x.font="800 46px Fraunces, Georgia, serif";
-  wrap(x, guestData.e || "Amigo Secreto da Família Schnoor Chiarello", W-200).forEach(function(l){ x.fillText(l, W/2, y); y+=56; });
+  wrap(x, guestData.e || "Amigo Secreto da Família Chiarello Schnoor", W-200).forEach(function(l){ x.fillText(l, W/2, y); y+=56; });
   if(!guestData.e){ x.fillStyle="#d8e6dc"; x.font="italic 600 30px Fraunces, Georgia, serif"; x.fillText("e agregados: Alves, Silva e Gomes", W/2, y); y+=40; }
   y+=50;
   x.fillStyle="#d8e6dc"; x.font="700 40px Nunito, sans-serif";
@@ -474,12 +562,14 @@ $("#g-save").addEventListener("click", async function(){
       try{
         await navigator.share({files:[file], title:"Meu Amigo Secreto"});
         msg.textContent="Escolha “Salvar imagem” para guardar na galeria.";
+        if(guestData.i) post({tipo:"revelou", sorteio:guestData.i, nome:guestData.d, acao:"salvou imagem"});
       }catch(e){ if(e && e.name!=="AbortError") throw e; }
     } else {
       var url=URL.createObjectURL(blob), a=document.createElement("a");
       a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
       msg.textContent="Imagem baixada! Procure na pasta Downloads.";
+      if(guestData.i) post({tipo:"revelou", sorteio:guestData.i, nome:guestData.d, acao:"salvou imagem"});
     }
   }catch(e){
     msg.textContent="Não deu para gerar a imagem. Tire um print da tela.";
@@ -582,10 +672,11 @@ async function doDraw(){
   if(!res){ err.textContent="Não deu para sortear com esses grupos. Tem gente demais no mesmo grupo; ajuste e tente de novo."; return; }
   var btn=$("#a-draw"); btn.disabled=true; btn.textContent="Gerando links…";
   var prog=$("#a-prog"); prog.classList.remove("hidden"); var bar=prog.querySelector("i"); bar.style.width="0";
-  var links=[];
+  var links=[], drawId=b32enc(randBytes(5)), audit=[];
   try{
     for(var i=0;i<ps.length;i++){
-      var payload={d:ps[i].nome, r:ps[res[i]].nome};
+      var payload={d:ps[i].nome, r:ps[res[i]].nome, i:drawId};
+      audit.push({d:ps[i].nome, r:ps[res[i]].nome});
       if(state.ev) payload.e=state.ev;
       if(state.dt) payload.t=state.dt;
       if(state.vl) payload.v=state.vl;
@@ -598,7 +689,13 @@ async function doDraw(){
     btn.disabled=false; btn.textContent="🎲 Sortear e gerar os links"; return;
   }
   res=null;
+  var auditCode=null;
+  try{ if(adminPw) auditCode=await lockPw(audit, adminPw); }catch(e){}
+  audit=null;
   state.links=links;
+  state.drawId=drawId;
+  state.audit=auditCode;
+  post({tipo:"sorteio", sorteio:drawId, participantes:links.map(function(l){ return l.nome; }).join(", "), auditoria:auditCode||""});
   state.drawnAt=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   save(state);
   btn.disabled=false; btn.textContent="🎲 Sortear e gerar os links";
@@ -606,9 +703,106 @@ async function doDraw(){
   renderItems();
   $("#a-send").scrollIntoView({behavior:"smooth"});
 }
+/* ---------- abas ---------- */
+function showTab(id){
+  document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===id); });
+  ["t-sorteio","t-acomp","t-audit"].forEach(function(t){ $("#"+t).classList.toggle("hidden", t!==id); });
+  if(id==="t-acomp") loadTracking();
+  if(id!=="t-audit") hideAudit();
+}
+document.querySelectorAll(".tab").forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); }); });
+
+/* ---------- acompanhamento ---------- */
+function fmtWhen(v){
+  var d=new Date(v); if(isNaN(d)) return "";
+  return d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
+function cobrarMsg(it){
+  var ev=state.ev||"Amigo Secreto da Família Chiarello Schnoor e agregados";
+  return "Oi, "+it.nome+"! 😉\n\nVocê ainda não viu quem tirou no *"+ev+"*.\n\nToque no link, digite o número do seu celular e descubra:\n"+linkFor(it)+"\n\n🤫 Não conte para ninguém!";
+}
+function note(box, txt, cls){ var p=document.createElement("p"); p.className=cls||"muted"; p.textContent=txt; box.appendChild(p); }
+async function loadTracking(){
+  var sum=$("#m-summary"), list=$("#m-list"); sum.textContent=""; list.textContent="";
+  if(!state.links||!state.links.length){ note(sum,"Ainda não tem sorteio feito neste aparelho. Faça o sorteio na aba Sorteio."); return; }
+  if(!hasBackend()){ note(sum,"A planilha de controle ainda não está conectada, então não dá para acompanhar.","bad"); return; }
+  if(!state.drawId){ note(sum,"Este sorteio foi feito antes do acompanhamento existir. Para acompanhar, faça um novo sorteio e reenvie os links.","bad"); return; }
+  note(sum,"Carregando…");
+  var data;
+  try{ data=await getData(state.drawId); }
+  catch(e){ sum.textContent=""; note(sum,"Não consegui falar com a planilha agora. Toque em Atualizar para tentar de novo.","bad"); return; }
+  sum.textContent="";
+  var first={}, saved={};
+  (data.revelacoes||[]).forEach(function(x){
+    var k=String(x.nome).toLowerCase();
+    if(!first[k] || new Date(x.quando)<new Date(first[k])) first[k]=x.quando;
+    if(x.acao==="salvou imagem") saved[k]=true;
+  });
+  var total=state.links.length, done=state.links.filter(function(it){ return first[it.nome.toLowerCase()]; }).length;
+  var stats=document.createElement("div"); stats.className="stats";
+  [[done,"já revelaram",""],[total-done,"faltam",(total-done)?"warn":""],[Math.round(done/total*100)+"%","concluído",""]].forEach(function(a){
+    var d=document.createElement("div"); d.className="stat "+a[2];
+    var b=document.createElement("b"); b.textContent=a[0]; var sp=document.createElement("span"); sp.textContent=a[1];
+    d.appendChild(b); d.appendChild(sp); stats.appendChild(d);
+  });
+  sum.appendChild(stats);
+  var pr=document.createElement("div"); pr.className="progress"; var bar=document.createElement("i"); bar.style.width=Math.round(done/total*100)+"%"; pr.appendChild(bar); sum.appendChild(pr);
+  var items=state.links.slice().sort(function(a,b){
+    var fa=!!first[a.nome.toLowerCase()], fb=!!first[b.nome.toLowerCase()];
+    return fa===fb ? a.nome.localeCompare(b.nome,"pt-BR") : (fa?1:-1);
+  });
+  items.forEach(function(it){
+    var k=it.nome.toLowerCase(), when=first[k];
+    var row=document.createElement("div"); row.className="item"+(when?" sent":"");
+    var who=document.createElement("div"); who.className="who";
+    var b=document.createElement("b"); b.textContent=it.nome;
+    var st=document.createElement("span"); st.className="status "+(when?"ok":"wait");
+    st.textContent= when ? ("✓ Revelou em "+fmtWhen(when)+(saved[k]?" · salvou a imagem":"")) : ("⏳ Ainda não revelou"+(it.sent?" (link enviado)":" (link não enviado)"));
+    who.appendChild(b); who.appendChild(st); row.appendChild(who);
+    if(!when && (state.base||BASE_URL)){
+      var wa=document.createElement("a"); wa.className="btn wa sm"; wa.target="_blank"; wa.rel="noopener";
+      wa.href="https://wa.me/"+waNumber(it.tel)+"?text="+encodeURIComponent(cobrarMsg(it));
+      wa.textContent="Cobrar no WhatsApp"; row.appendChild(wa);
+    }
+    list.appendChild(row);
+  });
+}
+$("#m-refresh").addEventListener("click", loadTracking);
+
+/* ---------- auditoria ---------- */
+function hideAudit(){ $("#u-out").classList.add("hidden"); $("#u-body").textContent=""; $("#u-form").classList.remove("hidden"); $("#u-pass").value=""; $("#u-err").textContent=""; }
+$("#u-hide").addEventListener("click", hideAudit);
+$("#u-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var err=$("#u-err"); err.textContent="";
+  var pw=$("#u-pass").value.trim();
+  if(await sha("amigo-secreto-admin:"+pw)!==ADMIN_HASH){ err.textContent="Senha incorreta."; return; }
+  var code=state.audit, origem="deste aparelho";
+  if(!code && state.drawId && hasBackend()){
+    try{ var d=await getData(state.drawId); code=d.auditoria; origem="da planilha"; }catch(x){}
+  }
+  if(!code){ err.textContent = state.links&&state.links.length ? "Este sorteio foi feito antes da auditoria existir. Faça um novo sorteio para ter esse registro." : "Ainda não tem sorteio feito."; return; }
+  var rows;
+  try{ rows=await unlockPw(code, pw); }catch(x){ err.textContent="Não consegui abrir o registro do sorteio."; return; }
+  var body=$("#u-body"); body.textContent="";
+  rows.slice().sort(function(a,b){ return a.d.localeCompare(b.d,"pt-BR"); }).forEach(function(x){
+    var tr=document.createElement("tr");
+    [x.d,"→",x.r].forEach(function(v){ var td=document.createElement("td"); td.textContent=v; tr.appendChild(td); });
+    body.appendChild(tr);
+  });
+  var givers={}, recv={}, ok=true;
+  rows.forEach(function(x){ if(x.d===x.r) ok=false; givers[x.d]=1; recv[x.r]=(recv[x.r]||0)+1; });
+  Object.keys(recv).forEach(function(k){ if(recv[k]!==1||!givers[k]) ok=false; });
+  if(Object.keys(givers).length!==Object.keys(recv).length) ok=false;
+  $("#u-info").textContent="Sorteio de "+(state.drawnAt||"")+" · "+rows.length+" participantes · registro "+origem;
+  var chk=$("#u-check"); chk.className="small "+(ok?"ok":"bad");
+  chk.textContent= ok ? "✓ Conferido: ninguém tirou a si mesmo e cada pessoa foi tirada exatamente uma vez." : "⚠ Algo não bate neste sorteio. Recomendo sortear de novo.";
+  $("#u-form").classList.add("hidden"); $("#u-out").classList.remove("hidden");
+});
+
 function linkFor(it){ return (state.base||BASE_URL).replace(/#.*$/,"")+"#"+it.code; }
 function msgFor(it){
-  var ev=state.ev||"Amigo Secreto da Família Schnoor Chiarello e agregados";
+  var ev=state.ev||"Amigo Secreto da Família Chiarello Schnoor e agregados";
   return "Oi, "+it.nome+"! 🎁\n\nVocê está no *"+ev+"*!\n\nToque no link abaixo, digite o número do seu celular e descubra quem você tirou:\n"+linkFor(it)+"\n\n🤫 Não conte para ninguém!";
 }
 function renderItems(){
@@ -655,7 +849,7 @@ function resetDraw(){
     return;
   }
   resetDraw.confirm=false; b.textContent="Apagar sorteio e começar de novo";
-  delete state.links; delete state.drawnAt; save(state); renderItems();
+  delete state.links; delete state.drawnAt; delete state.drawId; delete state.audit; save(state); renderItems();
 }
 
 route();
