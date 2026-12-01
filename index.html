@@ -145,7 +145,11 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
     <div id="g-name" class="name"></div>
     <div id="g-meta" class="meta"></div>
     <p style="margin-top:20px;font-weight:700;color:#f5e6c4">🤫 Não conte para ninguém!</p>
-    <button id="g-hide" class="btn ghost" type="button" style="color:#fff;border-color:rgba(255,255,255,.35);margin-top:6px">Esconder</button>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:8px;position:relative;z-index:2">
+      <button id="g-save" class="btn" type="button" style="background:#d6a23e;color:#1d2a24;min-width:240px">📸 Salvar no celular</button>
+      <div id="g-savemsg" class="small" style="color:#d8e6dc;min-height:1.4em"></div>
+      <button id="g-hide" class="btn ghost" type="button" style="color:#fff;border-color:rgba(255,255,255,.35)">Esconder</button>
+    </div>
   </section>
 </main>
 
@@ -400,6 +404,89 @@ $("#g-show").addEventListener("click", function(){
   box.classList.remove("hidden");
   $("#g-name").style.animation="none"; void $("#g-name").offsetWidth; $("#g-name").style.animation="";
 });
+/* ---------- salvar imagem ---------- */
+function loadImg(src){ return new Promise(function(ok){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=function(){ ok(null); }; i.src=src; }); }
+function fitFont(ctx, txt, weight, family, maxSize, maxW){
+  var size=maxSize;
+  do { ctx.font=weight+" "+size+"px "+family; size-=4; } while(ctx.measureText(txt).width>maxW && size>28);
+  return size+4;
+}
+function wrap(ctx, txt, maxW){
+  var words=txt.split(" "), lines=[], cur="";
+  words.forEach(function(w){ var t=cur?cur+" "+w:w; if(ctx.measureText(t).width>maxW && cur){ lines.push(cur); cur=w; } else cur=t; });
+  if(cur) lines.push(cur); return lines;
+}
+async function makeImage(){
+  try{ await document.fonts.ready; }catch(e){}
+  var W=1080, H=1400, c=document.createElement("canvas"); c.width=W; c.height=H;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#1f4d3a"); g.addColorStop(1,"#143426");
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // confetes
+  var cols=["#d6a23e","#e8604f","#f5e6c4","#7fc79a"];
+  for(var i=0;i<70;i++){ var cx=Math.random()<.5 ? Math.random()*80+10 : W-10-Math.random()*80; x.save(); x.translate(cx, Math.random()*H); x.rotate(Math.random()*6.28);
+    x.globalAlpha=.35+Math.random()*.4; x.fillStyle=cols[i%4]; x.fillRect(-6,-10,12,20); x.restore(); }
+  x.globalAlpha=1;
+  // foto polaroid
+  var img=await loadImg("familia.jpg");
+  if(img){
+    x.save(); x.translate(W/2,250); x.rotate(-0.04);
+    x.shadowColor="rgba(0,0,0,.35)"; x.shadowBlur=30; x.shadowOffsetY=10;
+    x.fillStyle="#fff"; x.fillRect(-180,-190,360,400);
+    x.shadowColor="transparent"; x.drawImage(img,-162,-172,324,324);
+    x.fillStyle="#1f4d3a"; x.font="600 26px Fraunces, Georgia, serif"; x.textAlign="center";
+    x.fillText("Família Schnoor Chiarello", 0, 190);
+    x.fillStyle="rgba(214,162,62,.75)"; x.fillRect(-55,-205,110,32);
+    x.restore();
+  }
+  x.textAlign="center"; x.textBaseline="alphabetic";
+  var y=520;
+  x.fillStyle="#f5e6c4"; x.font="800 30px Nunito, sans-serif";
+  x.fillText("🎁  AMIGO SECRETO", W/2, y); y+=60;
+  x.fillStyle="#ffffff"; x.font="800 46px Fraunces, Georgia, serif";
+  wrap(x, guestData.e || "Amigo Secreto da Família Schnoor Chiarello", W-200).forEach(function(l){ x.fillText(l, W/2, y); y+=56; });
+  if(!guestData.e){ x.fillStyle="#d8e6dc"; x.font="italic 600 30px Fraunces, Georgia, serif"; x.fillText("e agregados: Alves, Silva e Gomes", W/2, y); y+=40; }
+  y+=50;
+  x.fillStyle="#d8e6dc"; x.font="700 40px Nunito, sans-serif";
+  x.fillText("Olá, "+guestData.d+"! Você tirou:", W/2, y); y+=40;
+  // cartão do nome
+  x.fillStyle="rgba(255,255,255,.08)"; x.strokeStyle="rgba(214,162,62,.8)"; x.lineWidth=4;
+  if(x.roundRect){ x.beginPath(); x.roundRect(90,y,W-180,230,28); x.fill(); x.stroke(); } else { x.fillRect(90,y,W-180,230); x.strokeRect(90,y,W-180,230); }
+  var fs=fitFont(x, guestData.r, "800", "Fraunces, Georgia, serif", 130, W-260);
+  x.fillStyle="#ffffff"; x.font="800 "+fs+"px Fraunces, Georgia, serif";
+  x.fillText(guestData.r, W/2, y+115+fs*0.35); y+=310;
+  x.fillStyle="#f5e6c4"; x.font="700 38px Nunito, sans-serif";
+  if(guestData.t){ x.fillText("📅  "+guestData.t, W/2, y); y+=60; }
+  if(guestData.v){ x.fillText("💰  Valor sugerido: "+guestData.v, W/2, y); y+=60; }
+  x.fillStyle="#d6a23e"; x.font="800 40px Nunito, sans-serif";
+  x.fillText("🤫  Não conte para ninguém!", W/2, H-90);
+  return new Promise(function(ok){ c.toBlob(ok, "image/png"); });
+}
+$("#g-save").addEventListener("click", async function(){
+  if(!guestData) return;
+  var btn=this, msg=$("#g-savemsg");
+  btn.disabled=true; btn.textContent="Gerando imagem…"; msg.textContent="";
+  try{
+    var blob=await makeImage();
+    var name="amigo-secreto-"+String(guestData.d).toLowerCase().replace(/[^a-z0-9]+/gi,"-")+".png";
+    var file=null; try{ file=new File([blob], name, {type:"image/png"}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      try{
+        await navigator.share({files:[file], title:"Meu Amigo Secreto"});
+        msg.textContent="Escolha “Salvar imagem” para guardar na galeria.";
+      }catch(e){ if(e && e.name!=="AbortError") throw e; }
+    } else {
+      var url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      msg.textContent="Imagem baixada! Procure na pasta Downloads.";
+    }
+  }catch(e){
+    msg.textContent="Não deu para gerar a imagem. Tire um print da tela.";
+  }
+  btn.disabled=false; btn.textContent="📸 Salvar no celular";
+});
+
 $("#g-hide").addEventListener("click", function(){
   $("#g-reveal").classList.add("hidden");
   $("#g-hello").classList.remove("hidden");
